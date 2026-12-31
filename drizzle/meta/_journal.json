@@ -1,0 +1,111 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1798463244886,
+      "tag": "0001_initial",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1798463244886,
+      "tag": "0002_collab_board_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798463654165,
+      "tag": "0003_add_settings_for_third_member_name",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1798465789051,
+      "tag": "0004_rename_seats_hide_real_name",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1798486239324,
+      "tag": "0005_add_chat_messages_and_seat_status",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1798487842841,
+      "tag": "0006_add_creator_uploader_seat",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1798512817947,
+      "tag": "0007_add_task_templates_and_standup_summaries",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1798519667033,
+      "tag": "0008_name_member5_ember_member6_plana",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1798519857893,
+      "tag": "0009_add_seat_bindings_for_auto_join",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1798520700423,
+      "tag": "0010_add_game_scores_for_shrine_prototype",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1798522189286,
+      "tag": "0011_add_seat_avatars",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1798529611258,
+      "tag": "0012_add_works_blocks_completion_records_publisher_review",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1798552419140,
+      "tag": "0013_add_indexes_and_one_block_per_seat",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1798556330363,
+      "tag": "0014_add_game_sessions_for_score_attestation",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1798598489466,
+      "tag": "0015_allow_multiple_blocks_per_seat",
+      "breakpoints": true
+    }
+  ]
+}

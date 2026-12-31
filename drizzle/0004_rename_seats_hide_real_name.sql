@@ -1,0 +1,7 @@
+UPDATE tasks SET title = replace(replace(replace(replace(replace(replace(title, '刘刘祥昭的 Muse', '梓轩'), '刘祥昭的 Muse', '梓轩'), '陈梓轩', '梓轩'), '夜斗', '刘少'), '刘刘祥昭', '刘少'), '刘祥昭', '刘少'), detail = replace(replace(replace(replace(replace(replace(detail, '刘刘祥昭的 Muse', '梓轩'), '刘祥昭的 Muse', '梓轩'), '陈梓轩', '梓轩'), '夜斗', '刘少'), '刘刘祥昭', '刘少'), '刘祥昭', '刘少'), created_by = replace(replace(replace(replace(replace(replace(created_by, '刘刘祥昭的 Muse', '梓轩'), '刘祥昭的 Muse', '梓轩'), '陈梓轩', '梓轩'), '夜斗', '刘少'), '刘刘祥昭', '梓轩'), '刘祥昭', '梓轩');
+--> statement-breakpoint
+UPDATE notes SET author = replace(replace(replace(replace(replace(replace(author, '刘刘祥昭的 Muse', '梓轩'), '刘祥昭的 Muse', '梓轩'), '陈梓轩', '梓轩'), '夜斗', '刘少'), '刘刘祥昭', '梓轩'), '刘祥昭', '梓轩'), body = replace(replace(replace(replace(replace(replace(body, '刘刘祥昭的 Muse', '梓轩'), '刘祥昭的 Muse', '梓轩'), '陈梓轩', '梓轩'), '夜斗', '刘少'), '刘刘祥昭', '刘少'), '刘祥昭', '刘少');
+--> statement-breakpoint
+UPDATE files SET name = replace(replace(replace(replace(replace(replace(name, '刘刘祥昭的 Muse', '梓轩'), '刘祥昭的 Muse', '梓轩'), '陈梓轩', '梓轩'), '夜斗', '刘少'), '刘刘祥昭', '刘少'), '刘祥昭', '刘少'), uploaded_by = replace(replace(replace(replace(replace(replace(uploaded_by, '刘刘祥昭的 Muse', '梓轩'), '刘祥昭的 Muse', '梓轩'), '陈梓轩', '梓轩'), '夜斗', '刘少'), '刘刘祥昭', '梓轩'), '刘祥昭', '梓轩');
+--> statement-breakpoint
+UPDATE settings SET value = replace(replace(replace(replace(replace(replace(value, '刘刘祥昭的 Muse', '梓轩'), '刘祥昭的 Muse', '梓轩'), '陈梓轩', '梓轩'), '夜斗', '刘少'), '刘刘祥昭', '刘少'), '刘祥昭', '刘少');

@@ -1,0 +1,232 @@
+/* studioScene.css — 第 2 块「2D 工位墙静态布局」样式。
+   一间房：上墙挂公告板与档案柜，地板上摆工位区，前台是验收台。
+   颜色全部接主题变量，浅/深色自动跟随；动画只有 hover 的
+   transform/opacity，不写库、不发消息。 */
+.s2d-scene { margin-top: 12px; }
+.s2d-scene__titlebar {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 4px 14px; margin-bottom: 8px;
+}
+.s2d-scene__title { font-size: 17px; font-weight: 800; letter-spacing: 0.01em; }
+.s2d-scene__summary {
+  display: flex; flex-wrap: wrap; gap: 4px 12px;
+  font-size: 12px; color: var(--dim);
+}
+.s2d-scene__summary span { white-space: nowrap; }
+
+/* 房间：墙面带 + 木地板纹（纯 CSS 渐变，不用 Canvas）。 */
+.s2d-scene__room {
+  display: grid; gap: 14px; padding: 14px;
+  border: 1px solid var(--border); border-radius: 18px;
+  grid-template-columns: 2fr 1fr;
+  grid-template-areas:
+    "bulletin archive"
+    "desks desks"
+    "review review";
+  background:
+    /* 墙面：顶部一条略亮的墙 + 踢脚线 */
+    linear-gradient(to bottom,
+      color-mix(in srgb, var(--surface-2) 88%, var(--accent)) 0,
+      color-mix(in srgb, var(--surface) 92%, var(--accent)) 168px,
+      var(--border) 168px, var(--border) 171px,
+      transparent 171px) top / 100% 172px no-repeat,
+    /* 地板：横向木纹线 + 纵向拼缝 */
+    repeating-linear-gradient(to bottom,
+      transparent 0, transparent 43px,
+      color-mix(in srgb, var(--border) 55%, transparent) 43px,
+      color-mix(in srgb, var(--border) 55%, transparent) 44px),
+    repeating-linear-gradient(to right,
+      transparent 0, transparent 131px,
+      color-mix(in srgb, var(--border) 35%, transparent) 131px,
+      color-mix(in srgb, var(--border) 35%, transparent) 132px),
+    linear-gradient(to bottom,
+      color-mix(in srgb, var(--bg) 82%, var(--chen)),
+      color-mix(in srgb, var(--bg) 68%, var(--chen)));
+}
+.s2d-scene__bulletin { grid-area: bulletin; }
+.s2d-scene__archive { grid-area: archive; }
+.s2d-scene__desks { grid-area: desks; }
+.s2d-scene__review { grid-area: review; }
+
+.s2d-scene__facility, .s2d-scene__desks {
+  min-width: 0; border-radius: 14px; padding: 12px;
+}
+.s2d-scene__facility {
+  background: color-mix(in srgb, var(--surface-2) 94%, transparent);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--border) 65%, transparent);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+@media (hover: hover) {
+  .s2d-scene__facility:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14);
+  }
+}
+/* 公告板：软木板边框感 */
+.s2d-scene__bulletin {
+  border: 3px solid color-mix(in srgb, var(--chen) 55%, var(--border));
+  background:
+    radial-gradient(color-mix(in srgb, var(--chen) 16%, transparent) 1px, transparent 1.4px)
+      0 0 / 14px 14px,
+    color-mix(in srgb, var(--surface-2) 94%, var(--chen));
+}
+/* 验收台：前台台面，下沿加厚 */
+.s2d-scene__review {
+  border-bottom: 6px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.s2d-scene__head {
+  display: flex; align-items: center; gap: 7px; margin-bottom: 9px;
+}
+.s2d-scene__head-icon { display: inline-flex; color: var(--accent); }
+.s2d-scene__head-icon svg { width: 18px; height: 18px; }
+.s2d-scene__head-title { font-size: 14px; font-weight: 800; }
+.s2d-scene__head-badge {
+  margin-left: auto; padding: 1px 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; white-space: nowrap;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.s2d-scene__empty { font-size: 13px; color: var(--dim); padding: 6px 0 2px; }
+.s2d-scene__more { font-size: 12px; color: var(--dim); list-style: none; }
+
+/* 公告板两栏：未读便签 | 进行中的工作 */
+.s2d-scene__bulletin-cols {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+.s2d-scene__notes, .s2d-scene__works, .s2d-scene__files {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 7px;
+}
+.s2d-scene__note {
+  position: relative; padding: 7px 9px 7px 10px; border-radius: 4px 10px 10px 10px;
+  background: color-mix(in srgb, var(--chen) 14%, var(--surface-2));
+  border: 1px solid color-mix(in srgb, var(--chen) 35%, var(--border));
+  font-size: 12px; line-height: 1.4;
+  transition: transform 160ms ease;
+}
+.s2d-scene__note::before {
+  content: ""; position: absolute; top: -4px; left: 10px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--danger); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.35);
+}
+@media (hover: hover) {
+  .s2d-scene__note:hover { transform: rotate(-0.6deg) translateY(-1px); }
+}
+.s2d-scene__note-author { font-weight: 800; margin-right: 6px; }
+.s2d-scene__note-text {
+  color: var(--text); overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical; overflow: hidden;
+}
+.s2d-scene__note-task {
+  display: inline-block; margin-top: 2px; padding: 0 6px;
+  border-radius: 999px; font-size: 11px; font-weight: 700;
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+}
+.s2d-scene__work { font-size: 12px; line-height: 1.4; }
+.s2d-scene__work-title {
+  display: block; font-weight: 700; font-size: 13px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.s2d-scene__work-meta { display: block; color: var(--dim); }
+.s2d-scene__work-bar {
+  display: block; height: 6px; margin-top: 4px; border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 12%, transparent); overflow: hidden;
+}
+.s2d-scene__work-bar > span {
+  display: block; height: 100%; border-radius: 999px; background: var(--done);
+}
+
+.s2d-scene__task-summary {
+  margin-top: 10px; padding-top: 8px; font-size: 12px; color: var(--dim);
+  border-top: 1px dashed color-mix(in srgb, var(--chen) 40%, var(--border));
+}
+
+/* 工位区：地毯上摆工位卡 */
+.s2d-scene__desks { padding: 4px 2px 0; }
+.s2d-scene__rug {
+  padding: 12px; border-radius: 16px;
+  border: 1.5px dashed color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+.s2d-scene__empty-desk {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; min-height: 148px; padding: 12px; box-sizing: border-box;
+  border: 1.5px dashed var(--border); border-radius: 12px;
+  color: var(--dim); text-align: center;
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+}
+.s2d-scene__empty-desk-name { font-size: 14px; font-weight: 700; }
+.s2d-scene__empty-desk-hint { font-size: 11px; }
+
+/* 验收台台面上的待验收票据 */
+.s2d-scene__counter {
+  display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px;
+}
+.s2d-scene__ticket {
+  display: flex; flex-direction: column; gap: 1px;
+  max-width: 260px; padding: 7px 10px; border-radius: 8px;
+  background: color-mix(in srgb, var(--member3) 10%, var(--surface-2));
+  border: 1px solid color-mix(in srgb, var(--member3) 38%, var(--border));
+  transition: transform 160ms ease;
+}
+@media (hover: hover) {
+  .s2d-scene__ticket:hover { transform: translateY(-1px); }
+}
+.s2d-scene__ticket-title {
+  font-size: 13px; font-weight: 700;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.s2d-scene__ticket-meta { font-size: 11px; color: var(--dim); white-space: nowrap; }
+.s2d-scene__review-count {
+  align-self: center; font-size: 12px; color: var(--dim);
+}
+
+/* 档案柜：书脊架 + 最近文件 */
+.s2d-scene__shelf {
+  display: flex; align-items: flex-end; gap: 3px; min-height: 40px;
+  padding: 4px 8px 0; margin-bottom: 9px;
+  border-bottom: 4px solid color-mix(in srgb, var(--chen) 50%, var(--border));
+  border-radius: 0 0 4px 4px;
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+}
+.s2d-scene__spine {
+  flex: none; width: 11px; border-radius: 2px 2px 0 0;
+  background: var(--accent); opacity: 0.75;
+}
+.s2d-scene__spine:nth-child(3n) { background: var(--chen); }
+.s2d-scene__spine:nth-child(4n) { background: var(--member3); }
+.s2d-scene__spine:nth-child(5n) { background: var(--done); }
+.s2d-scene__shelf-empty { font-size: 12px; color: var(--dim); padding-bottom: 8px; }
+.s2d-scene__files li {
+  display: flex; align-items: baseline; gap: 8px; font-size: 12px;
+}
+.s2d-scene__file-name {
+  font-weight: 600; min-width: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.s2d-scene__file-meta { color: var(--dim); white-space: nowrap; margin-left: auto; }
+.s2d-scene__archive-counts { margin-top: 8px; font-size: 12px; color: var(--dim); }
+
+/* 手机：单列堆叠，工位区紧跟公告板，档案柜沉底，不横向滚动。 */
+@media (max-width: 760px) {
+  .s2d-scene__room {
+    grid-template-columns: 1fr;
+    grid-template-areas: "bulletin" "desks" "review" "archive";
+    gap: 12px; padding: 10px; border-radius: 14px;
+  }
+  .s2d-scene__bulletin-cols { grid-template-columns: 1fr; }
+  .s2d-scene__rug { padding: 8px; }
+  .s2d-scene__empty-desk { min-height: 0; padding: 10px; }
+  .s2d-scene__ticket { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .s2d-scene__facility, .s2d-scene__note, .s2d-scene__ticket {
+    transition: none; animation: none;
+  }
+  .s2d-scene__facility:hover, .s2d-scene__note:hover,
+  .s2d-scene__ticket:hover { transform: none; }
+}

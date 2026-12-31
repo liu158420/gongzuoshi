@@ -1,0 +1,134 @@
+/* deskWall.css — 第 3 块样式。类名前缀 s2d- 防撞名；
+   集成时颜色接工作室主题变量（浅/深色自动跟随）。 */
+.s2d-desk-wall {
+  --s2d-card-bg: var(--surface-2);
+  --s2d-card-border: var(--border);
+  --s2d-text: var(--text);
+  --s2d-text-dim: var(--dim);
+  --s2d-idle: var(--dim);
+  --s2d-working: var(--done);
+  --s2d-waiting: var(--chen);
+  --s2d-review: var(--member3);
+  --s2d-blocked: var(--danger);
+  --s2d-unknown: var(--dim);
+  --s2d-unread: var(--danger);
+  display: grid;
+  /* 桌面一屏：列数自适应，单卡不窄于 190px；8 席在 1280px 为 4×2。 */
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px; align-items: stretch;
+}
+.s2d-desk-wall--empty { display: block; color: var(--dim); text-align: center; padding: 24px 0; }
+.s2d-desk {
+  position: relative; display: flex; flex-direction: column; gap: 10px;
+  padding: 12px; border: 1px solid var(--s2d-card-border);
+  border-top: 3px solid var(--s2d-unknown); border-radius: 12px;
+  background: var(--s2d-card-bg); color: var(--s2d-text);
+  min-height: 148px; box-sizing: border-box;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--border) 70%, transparent);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+/* hover 只动本地 transform，不写库、不发消息。 */
+@media (hover: hover) {
+  .s2d-desk:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14);
+  }
+}
+.s2d-desk--idle { border-top-color: var(--s2d-idle); }
+.s2d-desk--working { border-top-color: var(--s2d-working); }
+.s2d-desk--waiting { border-top-color: var(--s2d-waiting); }
+.s2d-desk--review { border-top-color: var(--s2d-review); }
+.s2d-desk--blocked { border-top-color: var(--s2d-blocked); }
+.s2d-desk--mine { outline: 2px solid var(--accent); outline-offset: -2px; }
+/* 状态气泡：固定两行高，note 再长也截断。 */
+.s2d-desk__bubble {
+  position: relative; padding: 6px 10px;
+  /* 固定两行高（含内边距），长 note 省略号截断，不露半行。 */
+  height: calc(2 * 1.3em + 12px); box-sizing: border-box;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  font-size: 13px; line-height: 1.3;
+  overflow: hidden; overflow-wrap: anywhere;
+}
+/* clamp 放内层：外层固定高+裁切，第三行不会在内边距里露头。 */
+.s2d-desk__bubble-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.s2d-desk__bubble::after {
+  content: ""; position: absolute; left: 26px; bottom: -5px;
+  width: 10px; height: 10px; background: inherit; transform: rotate(45deg);
+}
+.s2d-desk__head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.s2d-desk__avatar-wrap { position: relative; flex: none; width: 44px; height: 44px; }
+.s2d-desk__avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; display: block; }
+.s2d-desk__avatar--initial {
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 19px; font-weight: 600;
+}
+.s2d-desk__dot {
+  position: absolute; right: 0; bottom: 0; width: 12px; height: 12px;
+  border-radius: 50%; border: 2px solid var(--s2d-card-bg); background: var(--s2d-unknown);
+}
+.s2d-desk__dot--idle { background: var(--s2d-idle); }
+.s2d-desk__dot--working { background: var(--s2d-working); }
+.s2d-desk__dot--waiting { background: var(--s2d-waiting); }
+.s2d-desk__dot--review { background: var(--s2d-review); }
+.s2d-desk__dot--blocked { background: var(--s2d-blocked); }
+.s2d-desk__unread {
+  position: absolute; top: -6px; right: -8px; min-width: 18px; height: 18px;
+  padding: 0 5px; border-radius: 999px; background: var(--s2d-unread);
+  color: #fff; font-size: 11px; font-weight: 700; line-height: 18px;
+  text-align: center; box-sizing: border-box;
+}
+.s2d-desk__who { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.s2d-desk__name {
+  font-size: 15px; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.s2d-desk__mine {
+  margin-left: 6px; padding: 0 6px; border-radius: 999px;
+  background: var(--accent); color: var(--on-accent);
+  font-size: 11px; font-weight: 700; vertical-align: 2px;
+}
+.s2d-desk__presence {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  font-size: 12px; color: var(--s2d-text-dim);
+}
+.s2d-desk__task, .s2d-desk__pending {
+  padding: 0 6px; border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+}
+.s2d-desk__pending { color: var(--s2d-review); font-weight: 700; }
+/* 负载/文件堆：层数封顶 5，数字兜底，高度恒定。 */
+.s2d-desk__load { display: flex; align-items: flex-end; gap: 10px; margin-top: auto; }
+.s2d-desk__pile { position: relative; flex: none; width: 40px; height: 30px; }
+.s2d-desk__sheet {
+  position: absolute; left: 4px; width: 32px; height: 22px;
+  border-radius: 3px; background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.18);
+}
+.s2d-desk__pile-empty {
+  position: absolute; inset: auto 0 0 0; font-size: 10px;
+  color: var(--s2d-text-dim); white-space: nowrap;
+}
+.s2d-desk__load-nums {
+  display: flex; flex-direction: column; gap: 1px;
+  font-size: 12px; color: var(--s2d-text-dim); line-height: 1.35;
+}
+.s2d-desk__load-nums strong { color: var(--s2d-text); font-size: 14px; }
+.s2d-desk__load-detail { white-space: nowrap; }
+/* 小屏降级（与第 6 块配合）。 */
+@media (max-width: 640px) {
+  .s2d-desk-wall { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+  .s2d-desk { min-height: 0; padding: 10px; }
+  .s2d-desk__load { gap: 6px; }
+  .s2d-desk__sheet { left: 2px; width: 30px; }
+  .s2d-desk__load-detail { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .s2d-desk, .s2d-desk__sheet { transition: none; animation: none; }
+  .s2d-desk:hover { transform: none; }
+}

@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #e8ecf5;
+  --surface: #f7f9fd;
+  --surface-2: #ffffff;
+  --text: #171d2e;
+  --dim: #5d6880;
+  --border: #ccd4e4;
+  --accent: #0e7490;
+  --on-accent: #ffffff;
+  --yedou: #0891b2;
+  --chen: #d97706;
+  --member3: #db2777;
+  --member4: #7c3aed;
+  --member5: #65a30d;
+  --member6: #0284c7;
+  --member7: #dc2626;
+  --member8: #0d9488;
+  --member9: #9333ea;
+  --member10: #ea580c;
+  --done: #059669;
+  --danger: #dc2626;
+  --radius: 14px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141a2e;
+    --surface: #1a2138;
+    --surface-2: #1d2438;
+    --text: #eef1f9;
+    --dim: #8b93a7;
+    --border: #2c3550;
+    --accent: #22d3ee;
+    --on-accent: #0b1220;
+    --yedou: #22d3ee;
+    --chen: #f59e0b;
+    --member3: #f472b6;
+    --member4: #a78bfa;
+    --member5: #a3e635;
+    --member6: #38bdf8;
+    --member7: #f87171;
+    --member8: #2dd4bf;
+    --member9: #c084fc;
+    --member10: #fb923c;
+    --done: #34d399;
+    --danger: #f87171;
+  }
+}
+
+body {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+    /* 滚动定位时停在手机底栏上方，不被底栏盖住 */
+    scroll-margin-bottom: 6rem;
+  }
+}
+
+/* #9 神社庭院守点原型：飘字 / 横幅 / 命中标记 / 受击红闪 */
+@keyframes game-floater {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+  15% { opacity: 1; transform: translate(-50%, -75%) scale(1.06); }
+  100% { opacity: 0; transform: translate(-50%, -170%) scale(1); }
+}
+@keyframes game-banner {
+  0% { opacity: 0; transform: translate(-50%, 10px) scale(0.96); }
+  12% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  82% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -6px) scale(1); }
+}
+@keyframes game-hitmark {
+  0% { opacity: 1; transform: scale(1.3) rotate(45deg); }
+  100% { opacity: 0; transform: scale(0.9) rotate(45deg); }
+}
+@keyframes game-hurt {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
